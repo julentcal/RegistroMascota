@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario Mascota</title>
+</head>
+<body>
+    <form action="/views/form.ejs" method="POST">
+
+        <label>Nombre de la mascota:
+            <input type="text" name="nombre" value="<%= nombre || '' %>" required />
+        </label>
+    <p></p>
+        <label>Edad de la mascota:
+            <input type="number" name="edad" value="<%= edad || '' %>" />
+        </label>
+    <p></p>
+        <label>Tipo de animal:
+            <select name="tipo">
+                <option value="">--Selecciona--</option>
+
+                <option value="perro" <%= tipo === 'perro' ? 'selected' : '' %>Perro</option>
+                <option value="gato" <%= tipo === 'gato' ? 'selected' : '' %>Gato</option>
+                <option value="ave" <%= tipo === 'ave' ? 'selected' : '' %>Ave</option>
+                <option value="otro" <%= tipo === 'otro' ? 'selected' : '' %>Otro</option>
+            </select>
+        </label>  
+    <p></p>
+        <label>Tamaño de la mascota
+            <input type="radio" name="tamaño" value="pequeño"
+                <%= (tamaño === 'pequeño') ? 'checked' : '' %> />
+                Pequeño</input>
+            <p></p>    
+            <input type="radio" name="tamaño" value="mediano"
+                <%= (tamaño === 'mediano') ? 'checked' : '' %> />
+                Mediano</input>
+            <p></p>    
+            <input type="radio" name="tamaño" value="grande"
+                <%= (tamaño === 'grande') ? 'checked' : '' %> />
+                Grande</input>
+        </label>
+    <p></p>
+        <label>Actividades favoritas
+            <input type="checkbox" name="actividadFav" value="correr"                   
+                    
+                    <%= (actividadFav || []).includes('correr') ? 'checked' : '' %> 
+                />
+                Correr
+        </label>
+        <label>Actividades favoritas
+            <input type="checkbox" name="actividadFav" value="dormir"                   
+                    
+                    <%= (actividadFav || []).includes('dormir') ? 'checked' : '' %> 
+                />
+                Dormir
+        </label>
+        <label>Actividades favoritas
+            <input type="checkbox" name="actividadFav" value="jugar"                   
+                    
+                    <%= (actividadFav || []).includes('jugar') ? 'checked' : '' %> 
+                />
+                Jugar
+        </label>
+        <label>Actividades favoritas
+            <input type="checkbox" name="actividadFav" value="comer"                   
+                    
+                    <%= (actividadFav || []).includes('comer') ? 'checked' : '' %> 
+                />
+                Comer
+        </label>
+    <p></p>
+    <button type="submit">Enviar</button>
+    </form>
+
+    <p><a href="/">Volver al inicio</a></p>
+    
+</body>
+</html>
